@@ -1,50 +1,260 @@
+
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+const services = [
+  {
+    title: "Medical Specimen Delivery",
+    description: "Reliable transportation of medical specimens with careful handling and attention to client procedures."
+  },
+  {
+    title: "Medical Supply Courier",
+    description: "Scheduled and on-demand transportation of medical supplies and essential healthcare materials."
+  },
+  {
+    title: "Medical Document Delivery",
+    description: "Professional delivery of healthcare documents and records to designated destinations."
+  },
+  {
+    title: "Healthcare Logistics",
+    description: "Dependable local courier support for healthcare facilities, laboratories, and medical offices."
+  }
+];
+
+const serviceAreas = ["Augusta, GA", "Aiken, SC", "Columbia, SC"];
 ---
 
-<!doctype html>
 <html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to <a href="https://docs.astro.build/"
-					>read the docs
-				</a> or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out <a
-					href="https://github.com/Charca/astro-blog-template"
-					>astro-blog-template
-				</a> by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="JREP Solutions provides professional medical courier and healthcare delivery services in Augusta, Georgia, Aiken and Columbia, South Carolina." />
+  <title>JREP Solutions | Medical Courier Services</title>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#home">
+      <span class="brand-mark">JREP</span>
+      <span>JREP SOLUTIONS<small>MEDICAL COURIER SERVICES</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#areas">Service Areas</a>
+      <a class="nav-contact" href="#contact">Contact Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">VETERAN-OWNED BUSINESS</span>
+        <h1>Reliable Delivery.<br /><span>Healthcare in Motion.</span></h1>
+        <p>
+          Professional medical courier solutions built around
+          reliability, dependable service, and the needs of
+          healthcare providers.
+        </p>
+        <div class="actions">
+          <a class="primary" href="mailto:info@JREPCourierServices.com">Request Service</a>
+          <a class="secondary" href="#services">Explore Services</a>
+        </div>
+        <div class="hero-note">Serving Georgia and South Carolina</div>
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <span class="eyebrow">WHO WE ARE</span>
+      <h2>Dependability You Can Count On.</h2>
+      <p>
+        JREP Solutions is a veteran-owned medical courier business
+        committed to supporting healthcare organizations through
+        professional, timely transportation services.
+        We bring a mission-focused approach to every delivery.
+      </p>
+    </section>
+
+    <section class="services" id="services">
+      <span class="eyebrow">WHAT WE DO</span>
+      <h2>Our Courier Services</h2>
+      <div class="service-grid">
+        {services.map((service, index) => (
+          <article class="service-card">
+            <span class="number">0{index + 1}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="areas" id="areas">
+      <span class="eyebrow">OUR SERVICE TERRITORY</span>
+      <h2>Serving the Central Savannah River Area and Beyond</h2>
+      <div class="area-list">
+        {serviceAreas.map(area => <span>{area}</span>)}
+      </div>
+      <p>Monday – Friday | Contact us to discuss delivery requirements.</p>
+    </section>
+
+    <section class="about">
+      <span class="eyebrow">OUR COMMITMENT</span>
+      <h2>Mission-Focused. Service-Driven.</h2>
+      <p>
+        Built on the values of military service, JREP Solutions
+        emphasizes accountability, professionalism, communication,
+        and dependable customer service.
+      </p>
+    </section>
+
+    <section class="contact" id="contact">
+      <span class="eyebrow">LET'S WORK TOGETHER</span>
+      <h2>Need a Dependable Medical Courier Partner?</h2>
+      <p>Contact JREP Solutions to discuss your healthcare delivery needs.</p>
+      <a class="primary" href="mailto:info@JREPCourierServices.com">
+        info@JREPCourierServices.com
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <strong>JREP SOLUTIONS</strong>
+    <p>Veteran-Owned Medical Courier Services</p>
+    <p>Augusta, GA | Aiken, SC | Columbia, SC</p>
+    <small>© {new Date().getFullYear()} JREP Solutions. All rights reserved.</small>
+  </footer>
+</body>
+
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #172b3a;
+    line-height: 1.6;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 7%;
+    background: #102638;
+    color: white;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+  .brand-mark {
+    font-size: 25px;
+    color: #d4ae60;
+    border: 2px solid #d4ae60;
+    padding: 5px 9px;
+  }
+  .brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    color: #d4ae60;
+  }
+  nav { display: flex; gap: 22px; flex-wrap: wrap; }
+  nav a { color: white; text-decoration: none; font-size: 14px; }
+  .nav-contact { color: #e3c47e; }
+  .hero {
+    background: linear-gradient(110deg, #102638, #25485b);
+    color: white;
+    padding: 115px 9%;
+  }
+  .hero-content { max-width: 750px; }
+  .eyebrow {
+    color: #b58b43;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+  }
+  h1 { font-size: clamp(42px, 6vw, 68px); line-height: 1.12; }
+  h1 span { color: #d7b66e; }
+  .hero-content p { max-width: 580px; color: #e0e8ed; font-size: 18px; }
+  .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+  .primary, .secondary {
+    display: inline-block;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 3px;
+  }
+  .primary { background: #c5a15c; color: #102638; }
+  .secondary { border: 1px solid white; color: white; }
+  .hero-note { margin-top: 35px; color: #d5dfe5; font-size: 13px; }
+  .intro, .services, .about {
+    padding: 85px 9%;
+    text-align: center;
+  }
+  h2 { font-size: clamp(29px, 4vw, 40px); line-height: 1.2; }
+  .intro p, .about p {
+    max-width: 760px;
+    margin: 20px auto;
+    color: #596875;
+  }
+  .services { background: #f3f5f6; }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-top: 40px;
+    text-align: left;
+  }
+  .service-card {
+    background: white;
+    padding: 30px;
+    border-bottom: 3px solid #c5a15c;
+  }
+  .number { color: #b58b43; font-weight: bold; }
+  .service-card h3 { color: #173347; }
+  .service-card p { color: #64727c; }
+  .areas {
+    background: #173347;
+    color: white;
+    padding: 80px 8%;
+    text-align: center;
+  }
+  .area-list {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+  }
+  .area-list span {
+    border: 1px solid #c5a15c;
+    padding: 14px 24px;
+    color: #f1dba9;
+  }
+  .areas p { color: #dce5ea; }
+  .contact {
+    background: #f3f5f6;
+    padding: 85px 8%;
+    text-align: center;
+  }
+  .contact p { margin-bottom: 28px; }
+  footer {
+    background: #102638;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+  }
+  footer p, footer small { color: #cbd5dc; }
+  @media(max-width: 650px) {
+    header { justify-content: center; }
+    nav { justify-content: center; gap: 13px; }
+    .hero { padding: 75px 7%; }
+    .service-grid { grid-template-columns: 1fr; }
+  }
+</style>
 </html>
